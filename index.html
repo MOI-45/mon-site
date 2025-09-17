@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Image centrée + texte</title>
+  <!-- Simple, accessible et responsive : changez l'attribut src de l'<img> et le texte sous l'image -->
+  <style>
+    :root{
+      --max-width:800px;
+      --gap:1rem;
+      --bg:#f7f7f8;
+      --card:#ffffff;
+      --text:#222;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);
+      color:var(--text);
+      display:grid;
+      place-items:center; /* centre horizontal + vertical */
+      padding:2rem;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--max-width);
+      background:var(--card);
+      border-radius:12px;
+      box-shadow:0 6px 20px rgba(10,10,20,0.08);
+      padding:2rem;
+      display:flex;
+      flex-direction:column;
+      gap:var(--gap);
+      align-items:center;
+      text-align:center;
+    }
+
+    img.center-image{
+      max-width:100%;
+      width:min(80vw, 560px);
+      height:auto;
+      border-radius:8px;
+      object-fit:cover;
+      box-shadow:0 6px 18px rgba(10,10,20,0.06);
+    }
+
+    .caption{
+      margin-top:0.5rem;
+      font-size:1rem;
+      line-height:1.4;
+      color:var(--text);
+    }
+
+    /* petites améliorations pour l'accessibilité */
+    img.center-image:focus{
+      outline:3px solid #7aa7ff;
+      outline-offset:4px;
+    }
+
+    @media (prefers-reduced-motion: no-preference){
+      .card{transition:transform 200ms ease, box-shadow 200ms ease}
+      .card:hover{transform:translateY(-4px)}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <!-- Remplacez src par le chemin de votre image (local ou URL). N'oubliez pas l'attribut alt. -->
+    <img class="center-image" src="https://i.pinimg.com/originals/78/1a/ec/781aec3eebe2552dfbd64301e66edfbb.jpg">
+    <p class="caption">Tu regarde quoi là.</p>
+  </main>
+</body>
+</html>
